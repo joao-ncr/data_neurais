@@ -1,0 +1,29 @@
+Este módulo tem como objetivo introduzir os fundamentos teóricos e práticos de Redes Neurais Artificiais e Deep Learning, 
+capacitando o participante a compreender como modelos inspirados no funcionamento do cérebro humano
+aprendem padrões complexos em dados estruturados e não estruturados.Serão apresentados os principais conceitos que sustentam o aprendizado
+profundo, incluindo funções de ativação, gradiente descendente,regularização e configuração de hiperparâmetros, permitindo que o membro
+entenda não apenas como utilizar os modelos, mas também como ajustá-los e
+otimizá-los para melhorar desempenho e evitar overfitting.Na parte prática, os participantes implementarão redes neurais em Python,
+aplicando os conhecimentos em problemas reais, como classificação de
+imagens (MNIST), compreendendo todo o fluxo de construção de modelos:
+
+preparação de dados, treinamento, validação e avaliação.Além disso, o módulo expande a aplicação de IA para Processamento de
+Linguagem Natural (NLP), Transformers, Large Language Models (LLMs) eAgentes Inteligentes, explorando técnicas modernas como word embeddings,
+uso de modelos GPT, mineração de texto, e construção de agentes com RAGs
+(Retrieval-Augmented Generation).
+
+Ao final, espera-se que o participante seja capaz de:
+● Entender os fundamentos de redes neurais e deep learning;
+● Implementar modelos em Python utilizando bibliotecas modernas;
+● Ajustar hiperparâmetros e interpretar resultados;
+● Aplicar técnicas de NLP com Transformers e LLMs;
+● Desenvolver soluções com agentes inteligentes integrados a modelos de
+linguagem
+
+============================================================================
+
+Antes de começar, vale decidir:
+
+Qual dataset usar? 
+Divisão de tarefas entre os membros do grupo
+Desenvolvimento do desafio será realizado?
