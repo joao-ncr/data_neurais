@@ -1,132 +1,118 @@
-# Nome do Projeto
+# Previsão de Inadimplência em Cartões de Crédito — Machine Learning & IA
 
-Breve descrição do projeto.
+Projeto desenvolvido como parte da **Capacitação em Ciência de Dados** da Asimov Jr, empresa júnior dedicada a formar estudantes em ciência de dados através de projetos práticos e mentoria semanal. Este trabalho corresponde à Semana 6 da capacitação, com foco em Machine Learning, Deep Learning e Inteligência Artificial aplicada.
 
----
+O projeto tem como objetivo prever a inadimplência de clientes de cartão de crédito no mês seguinte, comparando diferentes abordagens de modelagem: algoritmos clássicos de Machine Learning, uma rede neural artificial (MLP) e um agente inteligente baseado em LLM capaz de responder perguntas sobre os resultados obtidos.
 
-## Como clonar o repositório
+## Equipe
+
+- Mazzer
+- Rodrigo
+- João Inacio
+
+## Base de Dados
+
+O projeto utiliza o **UCI Credit Card Default Dataset**, contendo informações de 30.000 clientes de cartão de crédito em Taiwan, com 24 variáveis preditoras e uma variável alvo binária.
+
+| Categoria | Variáveis | Descrição |
+|---|---|---|
+| Identificação | `ID` | Identificador do cliente (removido na modelagem) |
+| Perfil | `LIMIT_BAL`, `SEX`, `EDUCATION`, `MARRIAGE`, `AGE` | Limite de crédito, sexo, escolaridade, estado civil e idade |
+| Histórico de pagamento | `PAY_0` a `PAY_6` | Status de pagamento dos últimos 6 meses |
+| Faturas | `BILL_AMT1` a `BILL_AMT6` | Valor das faturas dos últimos 6 meses |
+| Pagamentos | `PAY_AMT1` a `PAY_AMT6` | Valores efetivamente pagos nos últimos 6 meses |
+| Alvo | `default.payment.next.month` | 1 = inadimplente no mês seguinte, 0 = não inadimplente |
+
+## Estrutura do Notebook
+
+O notebook (`coding.ipynb`) está organizado em quatro seções principais.
+
+### 1. Preparação dos Dados
+
+Carregamento e limpeza da base, verificação de duplicatas e valores nulos, análise exploratória com gráficos adaptativos (pizza, barras ou histograma, dependendo da variável) e separação dos dados em treino e teste com normalização via `StandardScaler`.
+
+### 2. Machine Learning Clássico
+
+Treinamento e comparação de dois algoritmos: Árvore de Decisão e Random Forest. Inclui matrizes de confusão, métricas de acurácia e F1-score, e análise de importância das variáveis (feature importance).
+
+### 3. Deep Learning — Rede Neural MLP
+
+Implementação de uma rede neural Multilayer Perceptron (MLP) utilizando `scikit-learn`, com duas arquiteturas testadas variando a função de ativação (ReLU e Tanh). Inclui curvas de aprendizado por época e avaliação comparativa no conjunto de teste.
+
+### 4. Agente Inteligente com LLM
+
+Agente conversacional construído com a API do **Google Gemini**, capaz de responder perguntas em linguagem natural sobre o dataset e os resultados obtidos pelos modelos treinados. O agente recebe como contexto as métricas reais geradas durante a execução do notebook, garantindo respostas atualizadas e fundamentadas nos dados do próprio projeto.
+
+## Instalação
 
 ### Pré-requisitos
 
-- [Git](https://git-scm.com/downloads) instalado na sua máquina
-- Acesso ao repositório (ser colaborador)
+- Python 3.10 ou superior (recomenda-se evitar versões muito recentes como 3.14 para bibliotecas de Deep Learning, embora este projeto utilize apenas `scikit-learn`, compatível com versões atuais)
+- Conta Google para geração da chave de API do Gemini (gratuita, sem necessidade de cartão de crédito)
 
-### Passo a passo
-
-**1. Copie o link do repositório**
-
-No GitHub, clique em **Code → HTTPS** e copie o link.
-
-**2. Clone o repositório**
+### Passo 1 — Clonar o repositório
 
 ```bash
-git clone https://github.com/usuario/nome-do-repositorio.git
+git clone https://github.com/joao-ncr/data_neurais.git
+cd data_neurais/neurais
 ```
 
-**3. Acesse a pasta do projeto**
+### Passo 2 — Instalar as dependências
 
 ```bash
-cd nome-do-repositorio
+pip install pandas numpy matplotlib seaborn scikit-learn google-genai python-dotenv
 ```
 
-**4. Crie sua branch de trabalho**
+### Passo 3 — Posicionar a base de dados
 
-Nunca trabalhe diretamente na `main`. Crie uma branch com um nome descritivo:
+Certifique-se de que o arquivo `UCI_Credit_Card.csv` está na mesma pasta do notebook `coding.ipynb`.
+
+### Passo 4 — Configurar a chave de API do Gemini
+
+1. Acesse [aistudio.google.com/apikey](https://aistudio.google.com/apikey)
+2. Faça login com uma conta Google
+3. Clique em **Create API key** e copie a chave gerada
+4. Crie um arquivo chamado `.env` na mesma pasta do notebook, com o seguinte conteúdo:
+
+```
+GEMINI_API_KEY=sua_chave_aqui
+```
+
+> **Importante:** o arquivo `.env` nunca deve ser enviado ao repositório. Ele já está listado no `.gitignore` do projeto por motivos de segurança — chaves de API expostas publicamente podem ser utilizadas por terceiros e gerar cobranças ou bloqueios na conta.
+
+### Passo 5 — Executar o notebook
+
+Abra o Jupyter Notebook ou JupyterLab a partir da pasta do projeto e execute as células em ordem, de cima para baixo.
 
 ```bash
-git checkout -b feature/nome-da-sua-feature
+jupyter notebook coding.ipynb
 ```
+
+## Interagindo com o Agente LLM
+
+A Seção 4 do notebook contém duas formas de interação com o agente:
+
+**Perguntas pré-definidas** — uma lista de perguntas de exemplo é enviada automaticamente ao agente, demonstrando seu funcionamento com perguntas como desempenho dos modelos, variáveis mais relevantes e balanceamento da base.
+
+**Modo interativo** — edite a variável `pergunta_livre` na célula correspondente com qualquer pergunta sobre o projeto e execute a célula novamente. O agente mantém memória das perguntas anteriores dentro da mesma sessão, permitindo perguntas de continuação.
+
+Exemplos de perguntas que podem ser feitas ao agente:
+
+- Qual foi o modelo com melhor desempenho e por quê?
+- Quais variáveis mais influenciam a inadimplência?
+- O dataset é balanceado? Isso afeta os modelos?
+- Como poderia melhorar o desempenho dos modelos?
+
+O agente utiliza o modelo `gemini-2.5-flash`, disponível gratuitamente através do tier free do Google AI Studio, sem custos para o uso demonstrado neste projeto.
+
+## Resultados
+
+Os resultados comparativos de todos os modelos treinados (Árvore de Decisão, Random Forest, MLP com ReLU e MLP com Tanh) são consolidados na tabela `results_all`, gerada ao final da Seção 3 e utilizada como base de conhecimento do agente inteligente na Seção 4.
+
+## Aviso de Segurança
+
+Este projeto utiliza variáveis de ambiente para proteger credenciais sensíveis. Nunca compartilhe sua chave de API em repositórios públicos, mensagens ou capturas de tela. Caso uma chave seja exposta acidentalmente, revogue-a imediatamente em [aistudio.google.com/apikey](https://aistudio.google.com/apikey) e gere uma nova.
 
 ---
 
-## Fluxo de contribuição
-
-```
-1. Crie sua branch        →  git checkout -b feature/sua-feature
-2. Faça suas alterações   →  git add . && git commit -m "descrição"
-3. Suba a branch          →  git push origin feature/sua-feature
-4. Abra um Pull Request   →  pelo GitHub
-5. Aguarde aprovação      →  1 aprovação necessária para o merge
-```
-
----
-
-## Regras de proteção da branch `main`
-
-A branch `main` está protegida com as seguintes configurações:
-
-| Regra | Descrição |
-|---|---|
-| **Require a pull request before merging** | Nenhum commit pode ser enviado diretamente para a `main`. Todo código deve passar por um Pull Request. |
-| **Require approvals (1)** | O Pull Request precisa de pelo menos **1 aprovação** antes de ser mergeado. |
-
-> ⚠️ Pull Requests sem aprovação não poderão ser mergeados, mesmo que o autor seja colaborador do repositório.
-
----
-
-## Boas práticas de commit — Conventional Commits
-
-Este projeto adota o padrão [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), que torna o histórico do repositório legível, padronizado e fácil de navegar.
-
-### Estrutura da mensagem
-
-```
-<tipo>(escopo opcional): <descrição curta>
-
-[corpo opcional]
-
-[rodapé opcional]
-```
-
-### Tipos disponíveis
-
-| Tipo | Quando usar |
-|---|---|
-| `feat` | Nova funcionalidade |
-| `fix` | Correção de bug |
-| `docs` | Alterações em documentação |
-| `style` | Formatação, espaços, ponto e vírgula (sem mudança de lógica) |
-| `refactor` | Refatoração de código sem corrigir bug nem adicionar feature |
-| `test` | Adição ou correção de testes |
-| `chore` | Tarefas de build, configuração, dependências |
-| `perf` | Melhoria de performance |
-| `ci` | Mudanças em arquivos de CI/CD |
-
-### Exemplos
-
-```bash
-# Funcionalidade nova
-git commit -m "feat: adiciona tela de login"
-
-# Funcionalidade com escopo
-git commit -m "feat(auth): implementa autenticação com JWT"
-
-# Correção de bug
-git commit -m "fix: corrige bug no botão de envio"
-
-# Documentação
-git commit -m "docs: atualiza instruções de instalação no README"
-
-# Refatoração
-git commit -m "refactor(user): simplifica lógica de validação de e-mail"
-
-# Commit com corpo explicativo
-git commit -m "fix(api): corrige timeout nas requisições
-
-O tempo limite estava configurado em 3s, causando falhas em
-conexões lentas. Ajustado para 10s."
-
-# Breaking change (mudança que quebra compatibilidade)
-git commit -m "feat(api)!: altera formato de resposta dos endpoints
-
-BREAKING CHANGE: o campo 'usuario' foi renomeado para 'user'"
-```
-
-### Regras gerais
-
-- Use o **imperativo** na descrição: *"adiciona"*, *"corrige"*, *"remove"* — não *"adicionado"* ou *"adicionando"*
-- Descrição com no máximo **72 caracteres**
-- Sem letra maiúscula no início e sem ponto final
-- Um commit deve representar **uma única mudança lógica**
-
-> 💡 Commits bem escritos facilitam revisões, geração de changelogs e a identificação de bugs no futuro.
+**Asimov Jr — Capacitação em Ciência de Dados, Semana 6: Machine Learning & IA**
